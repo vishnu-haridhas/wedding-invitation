@@ -16,11 +16,14 @@ function getInitialInviteMode() {
     if (modeParam) {
       const clean = modeParam.toLowerCase().trim();
       if (clean === 'all' || clean === 'full' || clean === 'wedding') return 'all';
-      if (clean === 'ceremony' || clean === 'whr') return 'ceremony';
-      if (clean === 'reception' || clean === 'cv') return 'reception';
+      if (clean.includes('ceremony') || clean === 'whr') return 'ceremony';
+      if (clean.includes('reception') || clean === 'cv') return 'reception';
     }
   }
-  return weddingData.defaultInviteMode || 'reception';
+  const defaultMode = (weddingData.defaultInviteMode || 'all').toLowerCase().trim();
+  if (defaultMode.includes('ceremony')) return 'ceremony';
+  if (defaultMode.includes('reception')) return 'reception';
+  return 'all';
 }
 
 export default function App() {

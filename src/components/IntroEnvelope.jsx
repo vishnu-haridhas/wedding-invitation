@@ -1,12 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { weddingData } from '../data/weddingData';
 
-
-// Put transparent PNGs in /public/images, or set groom.image / bride.image
-// in weddingData and they will be used instead of these defaults.
-const DEFAULT_GROOM_IMG = '/images/groom.png';
-const DEFAULT_BRIDE_IMG = '/images/bride.png';
-const OPEN_DELAY_MS = 1800; // matches the door animation length
+const DEFAULT_GROOM_IMG = '/assets/groom_transparent.png';
+const DEFAULT_BRIDE_IMG = '/assets/bride_transparent.png';
+const OPEN_DELAY_MS = 1800; // matches door animation length
 
 export default function IntroEnvelope({ onOpen }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +13,6 @@ export default function IntroEnvelope({ onOpen }) {
   const groomImg = groom.image || DEFAULT_GROOM_IMG;
   const brideImg = bride.image || DEFAULT_BRIDE_IMG;
 
-  // Clear the timer if the component unmounts before it fires
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const handleOpen = useCallback(() => {
@@ -34,7 +30,6 @@ export default function IntroEnvelope({ onOpen }) {
     }
   };
 
-  // Hide a broken image instead of showing the browser's broken icon
   const hideBroken = (e) => {
     e.currentTarget.style.visibility = 'hidden';
   };
@@ -82,9 +77,9 @@ export default function IntroEnvelope({ onOpen }) {
         </div>
 
         <div className="door-seal">
-          <span>{groom.name.charAt(0).toUpperCase()}</span>
+          <span>{groom.name?.charAt(0).toUpperCase()}</span>
           <em>&amp;</em>
-          <span>{bride.name.charAt(0).toUpperCase()}</span>
+          <span>{bride.name?.charAt(0).toUpperCase()}</span>
         </div>
       </div>
 

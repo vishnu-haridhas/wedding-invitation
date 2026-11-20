@@ -13,7 +13,8 @@ export default function Hero({ isOpened }) {
         {weddingData.bride.name}
       </h1>
       <p className="hero-date">
-        {weddingData.dates.dateFormatted} · {weddingData.dates.chingamDate}
+        {weddingData.dates.dateFormatted}
+        {weddingData.dates.chingamDate ? ` · ${weddingData.dates.chingamDate}` : ''}
       </p>
       <div className="scroll-cue">
         <span>Scroll for details</span>

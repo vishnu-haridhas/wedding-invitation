@@ -2,15 +2,25 @@ import React from 'react';
 import { weddingData } from '../data/weddingData';
 
 export default function Events({ inviteMode }) {
-  const showCeremony = inviteMode === 'all' || inviteMode === 'ceremony';
-  const showReception = inviteMode === 'all' || inviteMode === 'reception';
+  const normalized = (inviteMode || '').toLowerCase().trim();
+  const showCeremony = normalized === 'all' || normalized.includes('ceremony') || normalized === 'whr' || normalized === 'full' || normalized === 'wedding';
+  const showReception = normalized === 'all' || normalized.includes('reception') || normalized === 'cv' || normalized === 'full';
 
   const eyebrowText =
-    inviteMode === 'reception'
+    !showCeremony && showReception
       ? 'Wedding Reception'
-      : inviteMode === 'ceremony'
+      : showCeremony && !showReception
         ? 'Wedding Ceremony'
         : 'Wedding & Reception';
+
+  const ceremonyMapUrl =
+    weddingData.weddingCeremony.MapsUrl ||
+    weddingData.weddingCeremony.bamasMapsUrl ||
+    weddingData.weddingCeremony.googleMapsUrl;
+
+  const receptionMapUrl =
+    weddingData.reception.googleMapsUrl ||
+    weddingData.reception.MapsUrl;
 
   return (
     <section id="events">
@@ -25,18 +35,25 @@ export default function Events({ inviteMode }) {
               <div className="detail-row">
                 <span className="detail-label">WEDDING DAY</span>
                 <span className="detail-val">
-                  {weddingData.dates.dateFormatted}{' '}
-                  <small>({weddingData.dates.chingamDate})</small>
+                  {weddingData.dates.dateFormatted}
+                  {weddingData.dates.chingamDate ? (
+                    <> <small>({weddingData.dates.chingamDate})</small></>
+                  ) : null}
                 </span>
               </div>
 
-              <div className="detail-row">
-                <span className="detail-label">MUHURTHAM</span>
-                <span className="detail-val">
-                  {weddingData.weddingCeremony.muhurtham} @{' '}
-                  <strong>{weddingData.weddingCeremony.weddingvenue}</strong>
-                </span>
-              </div>
+              {weddingData.weddingCeremony.muhurtham && (
+                <div className="detail-row">
+                  <span className="detail-label">MUHURTHAM</span>
+                  <span className="detail-val">
+                    {weddingData.weddingCeremony.muhurtham}
+                    {weddingData.weddingCeremony.weddingvenue && (
+                      <> @ <strong>{weddingData.weddingCeremony.weddingvenue}</strong></>
+                    )}
+                  </span>
+                </div>
+              )}
+
               <div className="detail-row">
                 <span className="detail-label">TIME &amp; WEDDING CEREMONY VENUE</span>
                 <span className="detail-val">
@@ -44,14 +61,16 @@ export default function Events({ inviteMode }) {
                   <strong>{weddingData.weddingCeremony.venue}</strong>,{' '}
                   {weddingData.weddingCeremony.location}
                 </span>
-                <a
-                  className="mini-map-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={weddingData.weddingCeremony.bamasMapsUrl}
-                >
-                  📍 Auditorium Map
-                </a>
+                {ceremonyMapUrl && (
+                  <a
+                    className="mini-map-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={ceremonyMapUrl}
+                  >
+                    📍 Auditorium Map
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -77,14 +96,16 @@ export default function Events({ inviteMode }) {
                   <strong>{weddingData.reception.venue}</strong>,{' '}
                   {weddingData.reception.location}
                 </span>
-                <a
-                  className="mini-map-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={weddingData.reception.googleMapsUrl}
-                >
-                  📍 Venue Map
-                </a>
+                {receptionMapUrl && (
+                  <a
+                    className="mini-map-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={receptionMapUrl}
+                  >
+                    📍 Venue Map
+                  </a>
+                )}
               </div>
             </div>
           </div>
