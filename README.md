@@ -1,4 +1,4 @@
-# Vishnu & Vismaya — Wedding Invitation
+# athuljothi-abhijith — Wedding Invitation
 
 A luxury, interactive wedding invitation web application built with **React.js** and **Vite**, featuring traditional Kerala Kasavu styling, golden theme, interactive 3D envelope opening animation, chibi couple animations, countdown timer, event schedules, and Google Maps integration.
 
